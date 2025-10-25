@@ -1,0 +1,189 @@
+:root {
+    --primary-color: #1DA1F2;
+    --secondary-color: #14171A;
+    --background-color: #ffffff;
+    --text-color: #14171A;
+    --border-color: #E1E8ED;
+    --hover-color: #F5F8FA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+/* Navigation */
+nav {
+    background-color: var(--background-color);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+nav h1 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+nav a:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
+}
+
+/* Container */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Tweets */
+.tweet {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: var(--background-color);
+    transition: background-color 0.2s;
+}
+
+.tweet:hover {
+    background-color: var(--hover-color);
+}
+
+.tweet-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.tweet-header strong {
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+}
+
+.tweet-header span {
+    color: #657786;
+    font-size: 0.9rem;
+}
+
+.tweet-content {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.tweet-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.tweet-actions a {
+    text-decoration: none;
+    color: #657786;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    transition: all 0.2s;
+}
+
+.tweet-actions a:hover {
+    background-color: rgba(29, 161, 242, 0.1);
+    color: var(--primary-color);
+}
+
+/* Forms */
+form {
+    background-color: var(--background-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: #1991DA;
+}
+
+/* Flash Messages */
+.flash {
+    padding: 1rem;
+    margin: 1rem 0;
+    border-radius: 8px;
+    background-color: #FEF3F2;
+    color: #B42318;
+    border: 1px solid #FEE4E2;
+}
+
+/* Welcome Text */
+.welcome-text {
+    color: var(--text-color);
+    font-weight: 500;
+}

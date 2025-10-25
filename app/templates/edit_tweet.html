@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2><i class="fas fa-edit"></i> Edit Tweet</h2>
+    <form method="POST">
+        <div class="form-group">
+            <textarea name="content" maxlength="280" required>{{ tweet.content }}</textarea>
+            <div class="character-count">
+                <small>Characters remaining: <span id="char-count">280</span></small>
+            </div>
+        </div>
+        <button type="submit"><i class="fas fa-save"></i> Save Changes</button>
+    </form>
+
+    <script>
+        const textarea = document.querySelector('textarea');
+        const charCount = document.getElementById('char-count');
+        
+        function updateCharCount() {
+            const remaining = 280 - textarea.value.length;
+            charCount.textContent = remaining;
+            
+            if (remaining < 20) {
+                charCount.style.color = '#ff4444';
+            } else {
+                charCount.style.color = 'inherit';
+            }
+        }
+        
+        textarea.addEventListener('input', updateCharCount);
+        // Update count on page load
+        updateCharCount();
+    </script>
+{% endblock %}

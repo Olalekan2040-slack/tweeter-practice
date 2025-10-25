@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2><i class="fas fa-stream"></i> Latest Tweets</h2>
+    {% for tweet in tweets %}
+        <div class="tweet">
+            <div class="tweet-header">
+                <strong><i class="fas fa-user-circle"></i> {{ tweet.author.username }}</strong>
+                <span>{{ tweet.date_posted.strftime('%b %d, %Y at %I:%M %p') }}</span>
+            </div>
+            <div class="tweet-content">
+                {{ tweet.content }}
+            </div>
+            <div class="tweet-actions">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.like_tweet', tweet_id=tweet.id) }}">
+                        <i class="fas fa-heart"></i> {{ tweet.likes|length }}
+                    </a>
+                    {% if tweet.author == current_user %}
+                        <a href="{{ url_for('main.edit_tweet', tweet_id=tweet.id) }}">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{{ url_for('main.delete_tweet', tweet_id=tweet.id) }}">
+                            <i class="fas fa-trash"></i> Delete
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <span><i class="fas fa-heart"></i> {{ tweet.likes|length }}</span>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

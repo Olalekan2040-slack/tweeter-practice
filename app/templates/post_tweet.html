@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2><i class="fas fa-feather"></i> Compose Tweet</h2>
+    <form method="POST">
+        <div class="form-group">
+            <textarea name="content" maxlength="280" required placeholder="What's happening?"></textarea>
+            <div class="character-count">
+                <small>Characters remaining: <span id="char-count">280</span></small>
+            </div>
+        </div>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Tweet</button>
+    </form>
+
+    <script>
+        const textarea = document.querySelector('textarea');
+        const charCount = document.getElementById('char-count');
+        
+        textarea.addEventListener('input', function() {
+            const remaining = 280 - this.value.length;
+            charCount.textContent = remaining;
+            
+            if (remaining < 20) {
+                charCount.style.color = '#ff4444';
+            } else {
+                charCount.style.color = 'inherit';
+            }
+        });
+    </script>
+{% endblock %}
